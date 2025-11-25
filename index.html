@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcas Makeup</title>
+  <!-- CSS de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Barra de navegación (Navbar) ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Marcas alta gama</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.dior.com/en_int/beauty/home-makeup/home-makeup.html">Dior</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://fentybeauty.com/en-mx/collections/makeup-face-foundation?utm_source=google&utm_medium=cpc&utm_campaign=20528009221&utm_adgroup=&gad_source=1&gad_campaignid=20518291812&gbraid=0AAAAAC82erg-ffRodsNG12n9ckopW82SQ&gclid=CjwKCAjwgeLHBhBuEiwAL5gNEce3DV2y3oo-9QLu_ra2MfraogBHbw9K5_wq1pUf7GN6Y8BwWdNJfBoCFCAQAvD_BwE">Fenty Beauty</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.sephora.com.mx/categories/marcas/rare-beauty?srsltid=AfmBOopwj-7mJeYRQ2wD6gJxLuzDHfDa2r5_H1pFF2qHRQp-F8vBjCQO">Rare Beuty</a></li>
+        </ul>
+
+        <!-- 🔍 Barra de búsqueda añadida -->
+        <form class="d-flex ms-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar">
+          <button class="btn btn-outline-light" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Contenedor principal ===== -->
+  <div class="container mt-4">
+
+    <!-- ===== Carrusel de imágenes ===== -->
+    <div id="carrusel" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://media.allure.com/photos/5b0d6fdfca53b936bc41eb7f/16:9/w_2560%2Cc_limit/Dior-Backstage-Collection.jpg" class="d-block w-100" alt="imagen1">
+        </div>
+        <div class="carousel-item">
+          <img src="https://mcgrocer.com/cdn/shop/articles/e7c3ca8999891e04498eb733d62bd97e_1100x.webp?v=1722087652" alt="imagen2">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- ===== Fila 1: 3 columnas con tarjetas ===== -->
+    <div id="temas" class="row mb-4">
+      <!-- Tarjeta 1 -->
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/screen-shot-2018-05-29-at-2-03-32-pm-1527617321.png?resize=640:*" class="card-img-top" alt="IA">
+          <div class="card-body">
+            <h5 class="card-title">Dior</h5>
+            <p class="card-text">¨¡El maquillaje es arte, la belleza un espiritu!¨</p>
+            <button class="btn btn-primary" onclick="mostrarModal('Dior')">Ver más sobre la marca</button>
+          </div>
+        </div>
+      </div>
+      <!-- Tarjeta 2 -->
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://www.lbeaute.mx/wp-content/uploads/2017/09/screen-shot-2017-09-07-at-6-57-33-pm-1504826145.png" class="card-img-top" alt="Robot">
+          <div class="card-body">
+            <h5 class="card-title">Fenty Beauty</h5>
+            <p class="card-text">¨¡Belleza para todos!¨</p>
+            <button class="btn btn-primary" onclick="mostrarModal('Fenty Beauty')">Ver más sobre la marca</button>
+          </div>
+        </div>
+      </div>
+      <!-- Tarjeta 3 -->
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://sgi3.offerscdn.net/i/production/published/65/filename/23198.h1200.w1200.flim.vrev.bffffff.jpg" class="card-img-top" alt="VR">
+          <div class="card-body">
+            <h5 class="card-title">Rare Beauty</h5>
+            <p class="card-text">¨¡Tu piel: un lienzo perfecto!¨</p>
+            <button class="btn btn-primary" onclick="mostrarModal('Rare Beuty')">Ver más sobre la marca</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Fila 2: 2 columnas (acordeón + botón modal) ===== -->
+    <div id="faq" class="row mb-5">
+      <!-- Columna 1: Acordeón -->
+      <div class="col-md-6">
+        <div class="accordion" id="acordeon">
+          <!-- Pregunta 1 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="pregunta1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta1">
+                ¿Qué es el maquillaje de alta gama?
+              </button>
+            </h2>
+            <div id="respuesta1" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                El maquillaje de alta gama es aquel que pertenece a marcas de lujo reconocidas por ofrecer productos de excelente calidad. Se caracteriza por utilizar ingredientes finos, tener una textura suave, buena pigmentación y una gran duración en la piel. Además, sus empaques suelen ser elegantes y sofisticados, reflejando exclusividad y prestigio. Este tipo de maquillaje busca brindar un acabado profesional y cuidar la piel al mismo tiempo. Sin embargo, su precio suele ser más elevado debido a la calidad de sus fórmulas y al nombre de la marca. Ejemplos de maquillaje de alta gama son Dior, Fenty Beauty y Rare Beauty.
+              </div>
+            </div>
+          </div>
+          <!-- Pregunta 2 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="pregunta2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta2">
+                ¿En donde se puede comprar?
+              </button>
+            </h2>
+            <div id="respuesta2" class="accordion-collapse collapse">
+              <div class="accordion-body">
+                El maquillaje de alta gama se puede comprar en tiendas especializadas y departamentales que venden productos originales de lujo. En México, las principales opciones son Sephora, Liverpool y Palacio de Hierro, donde se pueden encontrar marcas como Dior, Fenty Beauty y Rare Beauty. También es posible adquirirlos en las páginas oficiales de cada marca o en tiendas en línea confiables como Sephora.com.mx, que ofrece envío a todo el país. Estas tiendas garantizan la autenticidad de los productos y suelen contar con una amplia variedad de tonos y presentaciones.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna 2: Botón que abre modal -->
+      <div id="info" class="col-md-6 d-flex align-items-center justify-content-center">
+        <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#modalInfo">
+          Información general
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== NUEVO FORMULARIO: Datos del cliente ===== -->
+    <div class="card mb-5">
+      <div class="card-header bg-dark text-white">
+        <h4 class="mb-0">Datos del cliente</h4>
+      </div>
+      <div class="card-body">
+          <form id="formCliente" action="guardar.php" method="POST" accept-charset="utf-8">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre completo</label>
+            <input type="text" name="n" class="form-control" id="nombre" placeholder="Escribe tu nombre" required>
+          </div>
+          <div class="mb-3">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <input type="email" name="e" class="form-control" id="correo" placeholder="ejemplo@correo.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="numero" class="form-label">Número de teléfono</label>
+            <input type="tel" name="num" class="form-control" id="numero" placeholder="10 dígitos" required>
+          </div>
+          <div class="mb-3">
+            <label for="marca" class="form-label">Marca favorita</label>
+            <select name="mar" class="form-select" id="marca" required>
+              <option value="">Selecciona una marca</option>
+              <option value="Dior">Dior</option>
+              <option value="Fenty Beauty">Fenty Beauty</option>
+              <option value="Rare Beauty">Rare Beauty</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+
+        <!-- Alerta oculta -->
+        <div id="alertaExito" class="alert alert-success mt-3 d-none" role="alert">
+          ¡Datos guardados correctamente!
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- cierre del container principal -->
+
+  <!-- ===== Modal (ventana emergente) ===== -->
+  <div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloModal">Más Información</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          El maquillaje de alta gama se caracteriza por su excelente calidad, duración y presentación elegante. Está elaborado con ingredientes finos que cuidan la piel y ofrecen un acabado profesional. Marcas reconocidas como Dior, Fenty Beauty y Rare Beauty forman parte de este tipo de maquillaje, ya que combinan innovación, diversidad e imagen de lujo. Estos productos suelen tener un precio más elevado debido a su calidad y prestigio, y se pueden adquirir en tiendas especializadas como Sephora, Liverpool o en las páginas oficiales de cada marca. En general, el maquillaje de alta gama busca realzar la belleza de forma duradera y con un toque de exclusividad.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Scripts de Bootstrap + JS personalizado ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Iconos de Bootstrap --> 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <script>
+    // Función que cambia el contenido del modal y lo muestra
+    function mostrarModal(titulo) {
+      document.getElementById('tituloModal').textContent = titulo;
+      document.querySelector('#modalInfo .modal-body').textContent = 'Información sobre: ' + titulo;
+      let modal = new bootstrap.Modal(document.getElementById('modalInfo'));
+      modal.show();
+    }
+
+    // Mostrar mensaje al enviar formulario
+    document.getElementById('formCliente').addEventListener('submit', function(e) {
+      e.preventDefault(); // Evita recargar la página
+      document.getElementById('alertaExito').classList.remove('d-none');
+      this.reset(); // Limpia el formulario
+    });
+  </script>
+
+</body>
+</html>
+
